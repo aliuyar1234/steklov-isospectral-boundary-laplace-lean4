@@ -1,0 +1,622 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{19,67,103}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+  pdftitle={Steklov isospectral manifolds with different boundary Laplace spectra},
+  pdfauthor={Ali Uyar}]{hyperref}
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\St}{\mathrm{S}}
+\newcommand{\La}{\partial}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{\textbf{Steklov isospectral manifolds with different\\
+boundary Laplace spectra}}
+\author{Ali Uyar\\
+\small Independent Researcher, Austria\\
+\small \href{https://orcid.org/0009-0005-7490-8446}{ORCID 0009-0005-7490-8446}
+\quad $\cdot$ \quad \href{https://aliuyar.dev/math/steklov-isospectral-different-boundary-laplace-spectra/}{aliuyar.dev}}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two smooth compact Riemannian four-manifolds, each with three
+connected components, whose ordinary Steklov spectra agree with multiplicity.
+The multiplicities of the eigenvalue $1$ of their intrinsic boundary Laplacians
+differ by one. This answers Question 1.11 of Girouard, Parnovski, Polterovich
+and Sher. Two angular modes account for the difference of multiplicities
+between two quotients of each cylinder. Their interior equations agree in
+pairs across cylinders, thanks to a normal second derivative absent from the
+boundary Laplacian. The construction works in every dimension at least four.
+In every dimension at least seven, we also give connected examples with
+connected boundary by pairing angular modes on a single cylinder.
+\end{abstract}
+\noindent\small\textbf{MSC 2020.} 58J53, 35P05. \quad
+\textbf{Keywords.} Steklov spectrum, Laplace spectrum, isospectral manifolds.\par
+\noindent\textbf{Preprint and Lean sources.} \href{https://doi.org/10.5281/zenodo.25419114}{doi:\nolinkurl{10.5281/zenodo.25419114}} \quad $\cdot$ \quad \href{https://github.com/aliuyar1234/steklov-isospectral-boundary-laplace-lean4}{Lean sources and verification}.\par
+\noindent\textbf{Status.} Lean 4 verifies the four-dimensional counterexample,
+including the quotient manifolds, metrics and full smooth eigenspaces.
+Section~\ref{formal} specifies the scope. Independent human review is pending.\par\normalsize
+
+\section{The question and the example}
+
+Write $m_\St(M;\sigma)$ for the dimension over $\R$ of the smooth solutions of
+\[
+  -\Delta_g u=0\quad\text{in }M,\qquad
+  \partial_\nu u=\sigma u\quad\text{on all of }\partial M,
+\]
+with outward unit normal $\nu$. Write $m_\La(M;\mu)$ for the multiplicity of
+$\mu$ for $-\Delta_{g_\partial}$ on the closed boundary, with the induced
+metric $g_\partial=g|_{T\partial M}$. Each component of $M$ meets the boundary,
+so a harmonic function is uniquely determined by its trace. As in
+\cite[\S1.1]{GPPS}, the traces of these solutions form exactly the smooth
+$\sigma$-eigenspace of the Dirichlet-to-Neumann map. We record each spectrum
+by its multiplicity at every real parameter, with zero for absent values.
+This contains the same information as the usual eigenvalue list with repetitions
+by compact spectral theory \cite{GP}. Complexification preserves the dimensions.
+
+\begin{theorem}\label{thm}
+There exist smooth compact Riemannian four-manifolds $M,N$ with smooth
+boundary, each consisting of three connected components with two boundary
+components apiece, such that
+\[
+ m_\St(M;\sigma)=m_\St(N;\sigma)\quad(\sigma\in\R),\qquad
+ m_\La(M;1)=m_\La(N;1)+1.
+\]
+The common Steklov nullity is three. Both boundary Laplacians have nullity six.
+\end{theorem}
+
+Thus the answer to the existence question in \cite[arXiv v1, Question 1.11]{GPPS} is
+yes: the Steklov spectrum need not determine the boundary Laplace spectrum.
+
+Question 1.11 imposes no connectedness assumption. In fact,
+\cite[arXiv v1, Example 1.9]{GPPS} compares disjoint unions of cylinders.
+There the two boundaries are Laplace isospectral: each consists of two
+copies of a Laplace isospectral base. For the question about the full
+boundary see also \cite[Open Problem 7]{GP} and \cite[Open Question 9.1]{CGGS}.
+Section~\ref{connected} gives connected examples with two ends or with
+connected boundary. We do not settle $d=3$.
+
+\paragraph{Strategy.}
+For a pair of quotients of one cylinder, we compute the \emph{difference}
+of their multiplicities without computing either spectrum. The reflections
+defining the quotients reduce this difference to two scalar equations, one
+with each sign. We arrange three pairs in a cycle so that every scalar
+equation with a positive sign occurs again with a negative sign. This uses
+the freedom to vary the volume density in the normal direction while keeping
+its first derivative zero on the boundary. Passing to the induced metrics
+breaks the cycle.
+
+\paragraph{Construction.}
+Put $I=[0,\pi]$ and $\T=\R/(2\pi\mathbb Z)$. On $I\times\T^3$, in coordinates
+$(t,x,\theta,z)$, take $r\ge1$ and smooth positive functions $a,H$ of $t$ with
+$H'(0)=H'(\pi)=0$. Set
+\begin{equation}\label{metric}
+ c=\cos\theta,\quad s=\sin\theta,\quad h=\sqrt{r+c^2},\qquad
+ g=\dd t^2+\dd x^2+\frac{\dd\theta^2}{a h^2}+a H^4 h^4\,\dd z^2.
+\end{equation}
+For $j=0,1$ take the quotient $X^j(r,a,H)$ by the isometric involution
+\begin{equation}\label{actions}
+ \tau_j(t,x,\theta,z)=(t,x+\pi,j\pi-\theta,-z).
+\end{equation}
+Both reflections preserve $h$. The shift of $x$ makes the action free,
+including at both ends: any chart of $x$-width less than $\pi$ misses its
+translate. These charts descend with the same metric, giving a smooth
+connected compact manifold. The action preserves $t$, so the two end tori
+descend to two distinct connected boundary components.
+
+We use the following three triples, indexed by $e=12,23,13$:
+\begin{equation}\label{triples}
+\begin{array}{c|ccc}
+ e & r_e & a_e(t) & H_e(t) \\ \hline
+ 12 & 2 & A=1-\tfrac18\sin^2(2t) & \exp(\cos t) \\
+ 23 & 2 & B=(3A-2\cos t)/2 & \exp(-\cos t) \\
+ 13 & 1 & A+B & \exp(\tfrac18\cos(2t))
+\end{array}
+\end{equation}
+Indeed $A\ge7/8$, $B\ge5/16$, and all three $H_e$ satisfy the stated
+endpoint conditions. With $X_e^j=X^j(r_e,a_e,H_e)$, our example is
+\begin{equation}\label{unions}
+ M=X_{12}^0\sqcup X_{23}^0\sqcup X_{13}^1,\qquad
+ N=X_{12}^1\sqcup X_{23}^1\sqcup X_{13}^0.
+\end{equation}
+We compare the two quotients of each cover first. The reversal of the last
+pair in \eqref{unions} will cancel the sum of the first two differences.
+
+\section{An operator that switches both reflection signs}
+
+In this section primes denote $\theta$-derivatives on $\T$. Put
+\[
+ \beta=-sc,\quad q=s^2-c^2,\quad D=h\partial_\theta,\qquad
+ Lf=-D^2 f+q f=-h^2 f''-\beta f'+q f.
+\]
+The identities $hh'=\beta$, $\beta'=q$, $q'=-4\beta$ will be used below.
+Define
+\begin{equation}\label{operators}
+ Rf=h^3(f''+f),\qquad Jf=(Rf)'.
+\end{equation}
+
+\begin{lemma}\label{angular}
+On smooth real functions on $\T$, $J$ commutes with $L$ and anticommutes
+with pullback by each reflection $\theta\mapsto j\pi-\theta$, $j=0,1$.
+Moreover
+\[
+ \ker J\cap\operatorname{im} J=\{0\},\qquad
+ \ker J=\operatorname{span}\{h,c,s\},\qquad (Lh,Lc,Ls)=(0,rc,(r+1)s).
+\]
+\end{lemma}
+\begin{proof}
+Each reflection preserves $h$ and reverses $\partial_\theta$, giving the
+anticommutation. For the commutation, set $Tf=-h^2 f''+\beta f'$.
+Differentiating gives $(Tf)'=L(f')$. Also $RL=TR$, since both sides applied
+to $f$ expand to
+\[
+ h^3\left[-h^2(f^{(4)}+f'')-5\beta(f'''+f')-3q(f''+f)\right].
+\]
+It follows that $JL=\partial_\theta TR=LJ$.
+
+For smooth $f,g$ a product rule calculation gives
+\begin{equation}\label{flux}
+ \frac{(Jf)g+f(Jg)}{h}
+ =\big[h^2(f''g-f'g'+fg'')+\beta(f'g+fg')+(h^2-q)fg\big]'.
+\end{equation}
+If $g=Jf$ and $Jg=0$, the left side is $g^2/h$. The right side integrates
+to zero over the circle. Since $h>0$, we have $g=0$.
+
+Finally, $D h=\beta$ and $D^2 h=q h$. Substituting $h,c,s$ gives the stated
+$L$-eigenvalues. Since $h''=q/h-\beta^2/h^3$,
+\[
+ Rh=q h^2-\beta^2+h^4=r(r+1),\qquad Rc=Rs=0.
+\]
+If $Jf=0$, then $Rf$ is constant. Subtracting $(Rf)/(r(r+1))$ times $h$
+from $f$ leaves a solution of $w''+w=0$. This proves the kernel assertion.
+\end{proof}
+
+\section{Comparing the two quotient spectra}
+
+For $p=\pm1$ and a smooth real potential $P$ on $I$, fix $\sigma$ and
+let $b_p^\St(P;\sigma)$ be the dimension of the smooth solutions $w(t,x)$ on
+$I\times\T$ of
+\begin{equation}\label{scalar}
+ \begin{split}
+ (-\partial_t^2-\partial_x^2+P(t))w&=0,\qquad w(t,x+\pi)=p w(t,x),\\
+ -w_t(0,x)&=\sigma w(0,x),\qquad w_t(\pi,x)=\sigma w(\pi,x).
+ \end{split}
+\end{equation}
+For fixed $\mu$, let $b_p^\La(P;\mu)$ be the sum, over $b=0,\pi$, of
+the dimensions for
+\begin{equation}\label{ends}
+ (-\partial_x^2+P(b))w=\mu w,\qquad w(x+\pi)=p w(x)\quad(x\in\T).
+\end{equation}
+Write $B^*=b_+^*-b_-^*$ in either problem, suppressing the fixed spectral
+parameter. These dimensions are finite: the space in \eqref{scalar} lies in
+the kernel of an elliptic Robin problem on a compact cylinder, and
+\eqref{ends} is an ODE.
+
+\begin{proposition}\label{comparison}
+For $X^j=X^j(r,a,H)$ and $Q=H''/H$, the two differences are
+\begin{align}
+ m_\St(X^0;\sigma)-m_\St(X^1;\sigma)&=B^\St(Q+ra)-B^\St(Q+(r+1)a),\label{stek}\\
+ m_\La(X^0;\mu)-m_\La(X^1;\mu)&=B^\La(ra)-B^\La((r+1)a).\label{lap}
+\end{align}
+\end{proposition}
+\begin{proof}
+Fix one of the two problems and its spectral parameter. On the cover, let
+$E$ be the corresponding finite-dimensional real solution space, written
+in the unknown $v=Hh u$. Pullback followed by this change of unknown identifies
+the space downstairs with the fixed subspace of $\tau_j^*$ in $E$. Indeed,
+the quotient is a local isometry preserving the outward normal, invariant
+functions descend, and the positive multiplier $Hh$ is invariant.
+
+\paragraph{Conjugating the equations.}
+The $\dd z^2$ coefficient $G=aH^4h^4$ in \eqref{metric} makes the volume
+density $H^2h$, independent of $a$. The induced density on either end has
+the same formula. The nonnegative Laplacian is
+\[
+ -\Delta_g u=-H^{-2}\partial_t(H^2\partial_t u)-\partial_x^2u
+              -a h^{-2}D(h^2 D u)-G^{-1}\partial_z^2 u.
+\]
+Indeed, the inverse metric coefficient in $\theta$ is $a h^2$. For a derivation
+$d$ and a positive function $k$ we have
+$-k^{-1}d(k^2du)=-d^2(ku)+(d^2k)u$. Apply this with $(d,k)=(\partial_t,H)$
+and $(D,h)$, recalling $D^2 h=qh$, to get
+\begin{equation}\label{conj}
+ Hh(-\Delta_g u)=(-\partial_t^2-\partial_x^2+Q+aL-G^{-1}\partial_z^2)v.
+\end{equation}
+The normal is $-\partial_t$ at $0$ and $\partial_t$ at $\pi$; $H'$ vanishes
+there, so the same Steklov condition holds for $v$ without a weight or a
+shift. For the intrinsic boundary Laplacian the entire normal term is absent:
+\begin{equation}\label{conjb}
+ Hh(-\Delta_{g_\partial}u)=(-\partial_x^2+a(b)L-G(b,\theta)^{-1}\partial_z^2)v
+ \qquad(t=b).
+\end{equation}
+
+\paragraph{Reducing twice to a kernel.}
+Suppose an endomorphism $S$ of a finite-dimensional real space anticommutes
+with each of two involutions and $\ker S\cap\operatorname{im}S=\{0\}$.
+The space is then the direct sum of kernel and image. Both summands are
+invariant under each involution. On the image, $S$ is invertible and exchanges
+the two signs of each involution. Hence the two fixed dimensions there are
+both $\frac12\dim\operatorname{im} S$. To compute their difference on the
+original space it suffices to compare the fixed dimensions on the kernel.
+
+First take $S=Z=\partial_z$ on $E$. All coefficients and the normal are
+independent of $z$, and both involutions reverse $z$. If $Z^2v=0$, periodicity
+in $z$ forces $Zv=0$. Thus for the difference of multiplicities we can
+restrict to $z$-independent solutions.
+
+Now take $S=J$ on this smaller space. The term involving $G^{-1}$ has
+disappeared, so Lemma~\ref{angular} and commutation with $t,x$ derivatives
+show that $J$ preserves both the equation and any end conditions. The lemma
+also gives anticommutation and the kernel-image condition, the latter applied
+at each fixed $(t,x)$. Only solutions of the form
+\begin{equation}\label{three}
+ v=w_0(t,x)h(\theta)+w_1(t,x)c+w_2(t,x)s
+\end{equation}
+remain. The coefficients are unique and smooth: the values at $0,\pi$ in
+$\theta$ determine $w_0,w_1$, and the value at $\pi/2$ gives $w_2$.
+
+\paragraph{Counting the three coefficients.}
+Substitution in \eqref{conj} or \eqref{conjb} gives independent scalar
+equations for these coefficients, with the following potentials and required
+$x$-shift signs for invariance:
+\[
+\begin{array}{c|cc|cc}
+ &P\text{ in \eqref{scalar}}&P\text{ in \eqref{ends}}&\tau_0&\tau_1\\ \hline
+ w_0 & Q & 0 & + & +\\
+ w_1 & Q+ra & ra & + & -\\
+ w_2 & Q+(r+1)a & (r+1)a & - & +
+\end{array}
+\]
+The signs follow by reflecting $h,c,s$; the normal conditions in
+\eqref{scalar} hold coefficientwise. Conversely every such triple gives an
+invariant solution by \eqref{three}. Subtracting the fixed dimensions cancels
+the first row and gives \eqref{stek} and \eqref{lap} from the other two.
+\end{proof}
+
+\section{The interior terms cancel and the boundary terms do not}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Put $U=\sin^2 t$ and $C=\cos t$. From \eqref{triples} one gets
+\[
+ Q_{12}=U-C,\qquad Q_{23}=U+C,\qquad
+ Q_{13}=-\tfrac12\cos(2t)+\tfrac1{16}\sin^2(2t)=U-A/2.
+\]
+Since $2B=3A-2C$, the six arguments of $B^\St$ in \eqref{stek} coincide
+in pairs as functions on the whole interval:
+\begin{align*}
+ P_1&=Q_{12}+2A=Q_{13}+(A+B),\\
+ P_2&=Q_{12}+3A=Q_{23}+2B,\\
+ P_3&=Q_{23}+3B=Q_{13}+2(A+B).
+\end{align*}
+This explains the labels: the two arguments for cover $ij$ are $P_i,P_j$.
+In particular the required gap $P_3-P_1$ is the sum of the two gaps $A,B$,
+which gives the coefficient $a_{13}$. To realize the correct first argument
+with $r_{13}=1$ we need $Q_{13}=P_1-(A+B)$, exactly the term $U-A/2$ above.
+
+Thus \eqref{unions} gives, at every $\sigma$, the difference
+\[
+ [B^\St(P_1)-B^\St(P_2)] + [B^\St(P_2)-B^\St(P_3)]
+ -[B^\St(P_1)-B^\St(P_3)]=0.
+\]
+This compares exact multiplicities at frequency zero, without matching
+ordered eigenvalues or assuming that separated eigenvalues are distinct.
+
+For \eqref{lap} the endpoint arguments are instead
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{r_e a_e(b)}&\multicolumn{2}{c}{(r_e+1)a_e(b)}\\
+ e & b=0 & b=\pi & b=0 & b=\pi\\ \hline
+ 12 & 2&2&3&3\\
+ 23 & 1&5&3/2&15/2\\
+ 13 & 3/2&7/2&3&7
+\end{array}
+\]
+At $\mu=1$, \eqref{ends} gives $(ww')'=(w')^2+(P(b)-1)w^2$. Integrating
+over the circle shows that an entry greater than $1$ allows only the zero
+solution. The sole entry equal to $1$ contributes a one-dimensional
+space of constants, of $x$-shift sign $+$. It is the first argument for
+$e=23$ at $t=0$, with positive sign in $m_\La(M;1)-m_\La(N;1)$. In the
+original unknown, the extra mode is
+\[
+ u=\frac{\cos\theta}{H_{23}(0)\sqrt{2+\cos^2\theta}}
+\]
+on that end and zero elsewhere. It is fixed by $\tau_0^*$ and negated by
+$\tau_1^*$. All other contributions have canceled, so the difference is
+exactly $1$.
+
+At zero, Green's identity gives $\int |\nabla u|^2=0$ for either problem,
+on the manifold or on its closed boundary, respectively. Thus the zero modes
+are the componentwise constants: each manifold has Steklov nullity three
+and boundary Laplace nullity six.
+\end{proof}
+
+\paragraph{Higher dimensions.}
+One can take the product of both examples with a flat torus of any positive
+dimension, each circle of length $\pi$. To see this directly, leave the extra
+coordinates fixed by \eqref{actions}. Their nonnegative Laplacian adds to
+both sides of the reduction, also in the scalar equations. It commutes with
+$Z,J$, so the same three pairs cancel for every $\sigma$. At $\mu=1$ the
+integrated scalar identity gains the nonnegative squared gradient in the
+extra variables. The one surviving coefficient is still constant. Thus the
+same counterexample works in every dimension $d\ge4$.
+
+\newpage
+\section{Connected pairs on a single cover}\label{connected}
+
+\begin{theorem}\label{connectedthm}
+For every $d\ge7$ there are connected smooth compact Riemannian $d$-manifolds
+$M',N'$ with two boundary components each, such that
+\[
+ m_\St(M';\sigma)=m_\St(N';\sigma)\quad(\sigma\in\R),\qquad
+ m_\La(M';6)=m_\La(N';6)+1.
+\]
+\end{theorem}
+\begin{proof}
+Instead of matching three pairs of equations across cylinders, we match two
+pairs of angular variables by reversing the interval in the scalar equation.
+Use $I\times\T^6$ with coordinates $t,x,\theta_1,\ldots,\theta_4,z$. Put
+\[
+ C=\cos t,\qquad A_+=2+C,\qquad A_-=2-C,\qquad H=\exp(-C),
+\]
+\[
+ (a_1,a_2,a_3,a_4)=(A_+,A_-,A_-,A_+),\quad
+ (r_1,r_2,r_3,r_4)=(1,3,2,2),\quad h_i=\sqrt{r_i+\cos^2\theta_i}.
+\]
+Take the smooth positive metric
+\[
+ g=\dd t^2+\dd x^2+\sum_{i=1}^4\frac{\dd\theta_i^2}{a_i h_i^2}
+       + G\,\dd z^2,\qquad G=H^4\prod_{i=1}^4(a_i h_i^4).
+\]
+Let $K$ be generated by simultaneous half-turns of angles $1,2$ and,
+independently, of angles $3,4$. For $k=1,3$ define $T_k$ by
+\[
+ x\mapsto x+\pi,\qquad \theta_i\mapsto\pi\delta_{ik}-\theta_i,\qquad
+ z\mapsto-z,\qquad t\mapsto t.
+\]
+These involutions commute with $K$ and preserve the metric, as does $K$.
+Take $M'$ to be the quotient by $\langle K,T_3\rangle$ and $N'$ by
+$\langle K,T_1\rangle$. The actions are free: nonidentity elements in $K$
+shift angles, and elements outside $K$ shift $x$. Both quotients are
+connected and retain the two ends as distinct connected boundary components.
+
+The density is $H^2\prod_i h_i$. Thus for $v=H(\prod_i h_i)u$ the conjugated
+operator, by the computation in \eqref{conj} in each angle, is
+\[
+ -\partial_t^2+Q-\partial_x^2+\sum_i a_i L_i-G^{-1}\partial_z^2,
+ \qquad Q=H''/H=\sin^2 t+C,
+\]
+where $L_i$ is $L$ of Lemma~\ref{angular} in angle $i$ with parameter $r_i$.
+Again $H'$ vanishes at both ends. The boundary operator omits $-\partial_t^2+Q$.
+On the $K$-invariant solution space compare the fixed dimensions for $T_3,T_1$.
+Reduce first by $\partial_z$, then successively by the four $J_i$ of the lemma.
+Each commutes with $K$ by $\pi$-periodicity of $h_i$, anticommutes with both
+involutions, and preserves the preceding kernels. After eliminating $z$,
+the $J_i$ commute with the equations and the end conditions. The kernel-image
+condition holds in each variable with all others fixed.
+
+The remaining solutions are sums of products of $h_i,\cos\theta_i,\sin\theta_i$,
+one factor per angle, with smooth coefficients in $t,x$ (or on the two ends).
+As in \eqref{three}, successive evaluations in each angle recover all coefficients
+uniquely. Each satisfies its own scalar equation. Call a pair $12$ or $34$
+active when both factors are sines or cosines. Invariance under $K$ forces
+each pair to be either active or made of two $h_i$'s. If both pairs are active
+or both inactive, the two involutions require the same $x$-shift sign.
+
+For just one active pair let $\epsilon,\delta\in\{0,1\}$ denote its two choices,
+where $0$ means cosine and $1$ means sine. Write $p=(-1)^{\epsilon+\delta}$.
+The required signs and angular contributions to the scalar potential are
+\[
+\begin{array}{c|cc|l}
+ & M' & N' & V(t) \\ \hline
+ 12 & p & -p & V_{12}=8-2C+\epsilon A_+ +\delta A_-\\
+ 34 & -p & p & V_{34}=8+\epsilon A_- +\delta A_+
+\end{array}
+\]
+Indeed, changing $-\theta_i$ to $\pi-\theta_i$ negates the reflection sign
+of either trigonometric factor, and its eigenvalue is $r_i$ or $r_i+1$.
+Consequently, writing $P_{ij}=Q+V_{ij}$ for Steklov and $P_{ij}=V_{ij}$ for
+the boundary problem, the difference of multiplicities is
+\[
+ \sum_{\epsilon,\delta\in\{0,1\}}(-1)^{\epsilon+\delta}
+ \left[B^*(P_{12})-B^*(P_{34})\right].
+\]
+For every choice of $\epsilon,\delta$ we have
+\[
+ (Q+V_{12})(t)=(Q+V_{34})(\pi-t).
+\]
+Thus $w(t,x)\mapsto w(\pi-t,x)$ identifies the two solution spaces of
+\eqref{scalar} for each shift sign. It exchanges the two outward normal
+conditions for the same $\sigma$, so each bracket vanishes.
+
+On the boundary only $V$ remains. All endpoint entries exceed $6$ except
+$V_{12}(0)=6$ for $\epsilon=\delta=0$. As in Section~4, this gives one
+constant coefficient, of sign $+$ and hence on $M'$ alone. It corresponds
+to $u=\cos\theta_1\cos\theta_2/(H(0)h_1h_2)$ on that end and zero on the
+other. Both manifolds have Steklov nullity one and boundary Laplace nullity
+two. Adding flat torus factors as in Section~4 preserves the comparison,
+since interval reversal also commutes with their Laplacian.
+\end{proof}
+
+\begin{theorem}\label{oneend}
+The multiplicity formulas of Theorem~\ref{connectedthm} also hold for a pair
+of connected manifolds with \emph{connected boundary} in every $d\ge7$.
+\end{theorem}
+\begin{proof}
+We use the same cover and angular actions, but now pair the scalar problems
+by translation in $x$. This frees the interval reversal to identify the ends.
+In the metric of Theorem~\ref{connectedthm} replace $H,A_+,A_-$ by
+\[
+ \begin{aligned}
+ \phi&=\tfrac18\sin^2 t\cos(2x), & H&=e^\phi,\\
+ \eta&=\phi_{tt}+\phi_{xx}=\tfrac14(2\cos(2t)-1)\cos(2x), &
+ A&=\tfrac32+\tfrac1{64}\sin^2(2x),\quad A_\pm=A\pm\eta.
+ \end{aligned}
+\]
+Here $|\eta|\le3/4$. These functions are $\pi$-periodic in $x$ and invariant
+under $t\mapsto\pi-t$. Adjoin to both groups the commuting isometry
+$U:(t,z)\mapsto(\pi-t,z+\pi)$ fixing the other coordinates. The enlarged
+actions are free: elements involving $T_k$ shift $x$, and elements involving
+$U$ but not $T_k$ shift $z$. The two ends have the same image under the
+quotient map, so both the quotient and its boundary are connected.
+
+The density is still $H^2\prod_i h_i$. Conjugating now in both $t$ and $x$
+gives the same operator with $Q=(H_{tt}+H_{xx})/H=\eta+\phi_t^2+\phi_x^2$.
+The normal conditions are unchanged since $H_t=0$ on the ends. Both
+$\partial_z$ and the $J_i$ commute with $U$, so the same reductions apply
+on the $\langle K,U\rangle$-invariant space. After eliminating $z$, the
+coefficients satisfy $w(\pi-t,x)=w(t,x)$. The shift signs are unchanged and
+the new angular terms are
+\[
+ V_{12}=4A-2\eta+\epsilon A_+ +\delta A_-,\qquad
+ V_{34}=4A+\epsilon A_- +\delta A_+.
+\]
+Translation by $\pi/2$ in $x$ fixes $A,\phi_t^2+\phi_x^2$ and negates $\eta$.
+Thus $(Q+V_{12})(t,x)=(Q+V_{34})(t,x+\pi/2)$. Translation preserves
+both the required shift sign and the interval symmetry, as well as the
+normal conditions. The Steklov multiplicity differences again cancel.
+
+On the ends $H=1$ identically, so $H_{xx}/H$ vanishes there. The two end
+coefficients coincide by $U$-invariance, leaving one circle equation for
+each angular term. For $\epsilon=\delta=0$ the potentials are
+\[
+ V_{12}=6+f''/f,\qquad V_{34}=6+\tfrac1{16}\sin^2(2x),\qquad
+ f(x)=\exp\big(\tfrac18\cos(2x)\big).
+\]
+For $V_{34}$ a solution at $6$ must have $\int_\T ((w')^2+\sin^2(2x)w^2/16)\,\dd x=0$,
+so it vanishes. For $V_{12}$ periodic integration by parts gives
+\[
+ \int_{\T}\big((w')^2+(f''/f)w^2\big)\,\dd x
+ =\int_{\T} f^2\big((w/f)'\big)^2\,\dd x.
+\]
+Thus only multiples of $f$ occur at $6$, and $f$ indeed solves the equation.
+All other choices add a strictly positive potential to the respective row.
+Since $f$ has shift sign $+$, the mode $u=f\cos\theta_1\cos\theta_2/(h_1h_2)$
+on both ends contributes exactly one extra dimension on the $T_3$ side.
+Both nullities are one on each side. Extra flat torus factors commute with
+the translation and add a nonnegative gradient term to the energy, with
+equality for coefficients constant in those variables, as in Section~4.
+\end{proof}
+
+\section{What the Lean proof checks}\label{formal}
+
+The statement \texttt{Steklov.question\_1\_11} in \texttt{Steklov.lean} uses
+only Lean and Mathlib constants and has no hypotheses. It gives two smooth
+compact Riemannian four-manifolds with boundary meeting every component,
+realizing $(s,l)$ and $(s,r)$ for three functions $s,l,r:\R\to\mathbb N$ with
+\[
+ s(0)=3,\qquad l(0)=r(0)=6,\qquad l(1)=r(1)+1.
+\]
+For each fixed metric the two functions count the full smooth Steklov and
+boundary Laplace eigenspaces at every real parameter. Both pairs share $s$.
+
+\paragraph{Manifolds and operators.}
+Each manifold is $Y\times I$, where $Y$ is the quotient of three tori by
+the free involutions in \eqref{unions}. Inverse branches of the maps from
+$\R^3$ give an atlas. Transitions are locally translations, possibly reversing
+both $\theta,z$. The proof constructs smooth positive definite forms
+on the tangent bundles and verifies the pullback identity for every slice.
+It identifies $Y\times\{0,\pi\}$ with the whole manifold boundary. The normal
+vectors are unit, orthogonal to the slices and have $\dd t(\nu)=-1,+1$ at
+the respective ends. The Steklov condition evaluates the manifold differential
+on these vectors. The Laplacians are defined by their divergence formula
+in every chart of this atlas. In the order $(x,\theta,z,t)$ the metric is
+$\operatorname{diag}(1,g_{\theta\theta},g_{zz},1)$, so both densities are
+$\sqrt{g_{\theta\theta}g_{zz}}$ and the intrinsic formula has only the three
+tangential terms.
+
+\paragraph{Full eigenspaces.}
+Smoothness up to the boundary means local smooth extendibility in $Y\times\R$.
+Lean patches these extensions by a partition of unity, then lifts to periodic
+functions. For independent data on the two faces, linear interpolation in
+$t$ suffices. The harmonic equation holds in the interior and extends to the
+ends by continuity. In the reverse direction, averaging a periodic extension
+with its involutive pullback gives an extension that descends, without
+changing prescribed values on the slab or on its faces. The proof identifies
+the quotient eigenspace linearly with the product of the three invariant trace
+spaces in \texttt{Steklov.witness}. It proves uniqueness for smooth harmonic
+extensions, finite dimensionality and the nullities, the last by integrating
+the four flux derivatives and applying positivity.
+
+The formal statement uses the smooth eigenproblem \cite[(1.1)]{GPPS} directly.
+It neither needs nor formalizes a general spectral theorem, existence of harmonic
+extensions for arbitrary data or regularity of weak solutions. The higher-dimensional
+proofs are separate. Only the finite pairing and threshold calculation for
+Theorem~\ref{connectedthm} are checked in \texttt{Steklov.connected\_pairing}.
+
+\paragraph{Why the formal dimensions are finite.}
+Here is the auxiliary argument used in Lean for the covers in \eqref{triples}.
+It avoids any assumption on dimensions. Fix the parameter. In the original
+unknown write the equations as $(T+S)u=0$ for Steklov and $(S+\mu)u=0$
+on the ends for the boundary problem, where
+\[
+ T=\partial_t^2+2(H'/H)\partial_t,\qquad
+ S=\partial_x^2+a(h^2\partial_\theta^2+3\beta\partial_\theta)+G^{-1}\partial_z^2.
+\]
+For $b(t)=e^{4\pi}+1-e^{4t}$ we have $b\ge1$ and $Tb<0$ because
+$|H'/H|\le1$. Normalize any nonzero solution so that $\max |u|/b=1$ and
+$u=b$ at a maximizing point. This point lies on an end: an interior contact
+would give $(T+S)u\le Tb<0$. This also proves trace injectivity.
+
+Let $k(t)=\exp(m(t-\pi/2)^2/\pi)$ with $m=|\sigma|+1$ for Steklov and $m=1$
+otherwise. Given $|u|\le Dk$ and a tangential coordinate direction $i$, set
+$F=u(t,y+s e_i)-u(t,y)$, $y=(x,\theta,z)$. Maximize
+\[
+ F/k-C(s-2s^2)\qquad (0\le s\le 1/4)
+\]
+over $t,y,s$. If $C>16D$, a positive maximum requires $0<s<1/4$.
+For Steklov it also requires interior $t$, since $\partial_\nu(F/k)=
+(\sigma-m)F/k<0$ at an end with $F>0$. At such an interior maximum
+$TF\le (Tk/k)F$. Subtracting the two equations therefore bounds the
+increment of $Su$ below by $-C_0 k$, with $C_0$ independent of $C,u$ for
+fixed $D$. For the boundary problem use $-\mu F$ directly.
+
+Varying the two $i$-coordinates separately gives $u_{ii}\le-4Ck$ at the
+shifted point and $u_{ii}\ge4Ck$ at the other, with $|u_i|\le Ck$ at both.
+In the other tangential directions, simultaneous variations give equal first
+derivatives and nonpositive second derivative increments. For $i=x,z$ the
+coefficients agree at both points, so uniform positivity contradicts the
+lower bound for large $C$. Thus $F\le Cks$. Applying this also to $-u$ bounds $|u_z|/k$;
+repeating for $u_z$, itself a solution, bounds $|u_{zz}|/k$. For $i=\theta$
+this controls the increment of $G^{-1}u_{zz}$ by a constant times $k$.
+The angular term contributes at most $-2aCk$ since $h^2\ge1$ and
+$|3\beta|\le3$. This gives the same increment estimate in the last direction.
+For normalized solutions take $D=e^{4\pi}+1$. A fixed fine grid on both ends
+now detects every such solution: three short steps from a grid point to the
+contact point each change $u$ by at most $1/4$. Evaluation on that finite
+grid is injective.
+
+\paragraph{Provenance.}
+An AI coding agent operated by Ali Uyar assisted with mathematical development,
+Lean formalization, testing and exposition. The Lean~4.37.0 proof of
+\texttt{Steklov.question\_1\_11} uses only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Independent human peer
+review is pending.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{CGGS} B. Colbois, A. Girouard, C. Gordon and D. Sher,
+\emph{Some recent developments on the Steklov eigenvalue problem},
+Rev. Mat. Complut. \textbf{37} (2024), 1--161.
+\doi{10.1007/s13163-023-00480-3}.
+\bibitem{GPPS} A. Girouard, L. Parnovski, I. Polterovich and D. A. Sher,
+\emph{The Steklov spectrum of surfaces: asymptotics and invariants},
+Math. Proc. Cambridge Philos. Soc. \textbf{157} (2014), 379--389.
+\doi{10.1017/S030500411400036X}.
+\href{https://arxiv.org/pdf/1311.5533v1\#page=3}{arXiv:1311.5533v1, p.\ 3}.
+\bibitem{GP} A. Girouard and I. Polterovich,
+\emph{Spectral geometry of the Steklov problem},
+J. Spectr. Theory \textbf{7} (2017), 321--359. \doi{10.4171/JST/164}.
+\end{thebibliography}
+\end{document}

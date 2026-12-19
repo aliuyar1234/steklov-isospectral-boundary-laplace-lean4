@@ -1,0 +1,43 @@
+{
+  "slug": "steklov-isospectral-different-boundary-laplace-spectra",
+  "kind": "original",
+  "scope": "original",
+  "domain": "Spectral Geometry",
+  "featured": false,
+  "title": "Steklov isospectral manifolds with different boundary Laplace spectra",
+  "short": "Girouard–Parnovski–Polterovich–Sher · Question 1.11",
+  "date": "2026-12-19",
+  "orcid": "0009-0005-7490-8446",
+  "metric": "Counterexample in dimension 4 · connected boundary in dimension 7",
+  "verificationBadge": "Lean 4.37.0 · Question 1.11",
+  "verificationScope": "Steklov.question_1_11 proves the four-dimensional counterexample for the smooth eigenproblem (1.1). It constructs the quotient manifolds and Riemannian metrics, identifies the full boundary and induced metrics, compares every Steklov multiplicity, proves both nullities and gives a boundary multiplicity gap at 1. The higher-dimensional results are paper proofs, except for the finite angular pairing in Theorem 4. General elliptic spectral theory is outside the formalization.",
+  "leanChecked": true,
+  "finding": "The ordinary Steklov spectrum on the entire boundary does not determine the intrinsic boundary Laplace spectrum. The answer to Question 1.11 in its existence form is yes.",
+  "contribution": "In every dimension at least four, the first pair has three components on each side and boundary multiplicities differing by one at 1. In every dimension at least seven, connected pairs with either one or two boundary components have boundary multiplicities differing by one at 6.",
+  "abstract": "We compare the dimensions fixed by two free quotient actions on warped cylinders. Two differential operators eliminate all but three angular modes from the difference. A normal second derivative pairs the remaining scalar equations across cylinders while leaving the Steklov condition unchanged. The intrinsic boundary Laplacian loses this term, and a single extra coefficient survives at the threshold. The connected examples pair four angular factors on a single cover by reversing the interval or translating a circle coordinate.",
+  "whyItMatters": "Changing individual boundary volumes need not change the Laplace spectrum of the whole boundary. These examples distinguish the full spectra with all multiplicities and require no nonzero frequency data.",
+  "setup": "From R2-05C, fetch the pinned Mathlib cache as in README.md, then run lake build or bash verify.sh for the full replay.",
+  "methods": [
+    "Free isometric quotients",
+    "Conjugation of the Laplace–Beltrami operator",
+    "Commuting angular differential operator",
+    "Fixed dimensions of involutions",
+    "Pairing of scalar boundary value problems"
+  ],
+  "leanFiles": 39,
+  "leanLines": 4736,
+  "originalTheorem": "Do there exist Steklov isospectral manifolds with boundaries which are not Laplace isospectral? A. Girouard, L. Parnovski, I. Polterovich and D. A. Sher, arXiv:1311.5533v1, p. 3, Question 1.11.",
+  "folder": "R2-05C",
+  "tags": [
+    "spectral-geometry",
+    "steklov-spectrum",
+    "boundary-laplacian",
+    "isospectrality",
+    "lean-4"
+  ],
+  "credits": "An AI coding agent operated by Ali Uyar assisted with the mathematical development, Lean formalization, testing and exposition.",
+  "statusNote": "Standard axioms only. Independent human review is pending. No claim of priority. The arguments leave dimension three undecided.",
+  "doi": "10.5281/zenodo.25419114",
+  "codeUrl": "https://github.com/aliuyar1234/steklov-isospectral-boundary-laplace-lean4",
+  "pdfUrl": "/papers/math/steklov-isospectral-different-boundary-laplace-spectra.pdf"
+}
