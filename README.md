@@ -61,6 +61,11 @@ The intermediate [`Steklov.witness`](Steklov.lean#L34-L98) describes the three i
 | Maximum tests, finite sampling and trace injectivity | [Box](Steklov/Box.lean), [Normal](Steklov/Normal.lean), [Peak](Steklov/Peak.lean), [Estimates](Steklov/Estimates.lean), [Finite](Steklov/Finite.lean), [Traces](Steklov/Traces.lean) |
 | Flux integrals, vanishing derivatives and exact nullities | [Green](Steklov/Green.lean), [Nullity](Steklov/Nullity.lean) |
 
+## Ordered eigenvalue-list audit (`v1.1.0`)
+
+- [`SpectrumAudit.lean`](SpectrumAudit.lean) (Mathlib-only): defines `Lists m a` (nondecreasing enumeration with multiplicity `m`) and proves `ordered_eq_iff` and `compare_lists`.
+- [`QuestionLists.lean`](QuestionLists.lean): applies `compare_lists` directly to the witnesses of `Steklov.question_1_11`, showing that for any nondecreasing enumerations of the Steklov and boundary-Laplace multiplicities, the Steklov lists agree at every index while the boundary-Laplace lists differ.
+
 ## Reproduction
 
 Use the official Linux x86-64 Lean 4.37.0 distribution with Elan, Git, Bash, `jq` and `sha256sum`. The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and Mathlib. From this directory:
